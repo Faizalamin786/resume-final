@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faizal Khan – Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .page {
+      width: 100% !important;
+      box-shadow: none !important;
+    }
+    .sidebar {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 60%, #0f2027 100%) !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+    overflow: visible;
+  }
+
+  .top-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #e63946, #f77f00, #fcbf49, #2ec4b6, #4361ee, #7209b7);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: calc(1123px - 6px);
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 60%, #0f2027 100%);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+    overflow: visible;
+  }
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.15);
+  }
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: 80px; left: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(236,72,153,0.1);
+  }
+
+  .avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .avatar {
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    border: 3px solid rgba(255,255,255,0.2);
+  }
+  .sidebar-name { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+  .sidebar-role { font-size: 9.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.12em; }
+  .exp-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    color: #fff; font-size: 9.5px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  .s-label {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #6366f1;
+    border-bottom: 1px solid rgba(99,102,241,0.3);
+    padding-bottom: 4px; margin-bottom: 9px;
+    position: relative; z-index: 1;
+  }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 7px;
+    font-size: 10.5px; color: #cbd5e1;
+    margin-bottom: 6px; line-height: 1.4;
+    word-break: break-all; position: relative; z-index: 1;
+  }
+  .c-icon {
+    width: 17px; height: 17px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; flex-shrink: 0; margin-top: 1px;
+  }
+  .c-email { background: rgba(236,72,153,0.25); color: #f472b6; }
+  .c-phone { background: rgba(34,197,94,0.2);   color: #4ade80; }
+  .c-loc   { background: rgba(251,191,36,0.2);  color: #fbbf24; }
+  .c-li    { background: rgba(99,102,241,0.25);  color: #818cf8; }
+  .c-gh    { background: rgba(148,163,184,0.2);  color: #94a3b8; }
+
+  /* SKILLS GROUPED */
+  .skill-group { position: relative; z-index: 1; margin-bottom: 10px; }
+  .skill-group:last-child { margin-bottom: 0; }
+
+  .skill-group-label {
+    font-size: 8.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 5px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .skill-group-label::after {
+    content: ''; flex: 1; height: 1px; opacity: 0.3;
+  }
+
+  .sg-blue  .skill-group-label { color: #818cf8; }
+  .sg-blue  .skill-group-label::after { background: #818cf8; }
+  .sg-pink  .skill-group-label { color: #f9a8d4; }
+  .sg-pink  .skill-group-label::after { background: #f9a8d4; }
+  .sg-teal  .skill-group-label { color: #5eead4; }
+  .sg-teal  .skill-group-label::after { background: #5eead4; }
+  .sg-amber .skill-group-label { color: #fcd34d; }
+  .sg-amber .skill-group-label::after { background: #fcd34d; }
+  .sg-green .skill-group-label { color: #86efac; }
+  .sg-green .skill-group-label::after { background: #86efac; }
+
+  .skill-tag {
+    display: inline-block;
+    font-size: 9px; font-family: 'JetBrains Mono', monospace;
+    padding: 2px 7px; border-radius: 4px;
+    margin: 2px 2px 0 0; font-weight: 500;
+  }
+  .sg-blue  .skill-tag { background: rgba(99,102,241,0.2);  color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+  .sg-pink  .skill-tag { background: rgba(236,72,153,0.18); color: #f9a8d4; border: 1px solid rgba(236,72,153,0.3); }
+  .sg-teal  .skill-tag { background: rgba(20,184,166,0.18); color: #5eead4; border: 1px solid rgba(20,184,166,0.3); }
+  .sg-amber .skill-tag { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .sg-green .skill-tag { background: rgba(34,197,94,0.15);  color: #86efac; border: 1px solid rgba(34,197,94,0.25); }
+
+  .lang-item { font-size: 10.5px; color: #cbd5e1; margin-bottom: 6px; position: relative; z-index: 1; }
+  .lang-level { font-size: 9px; color: #64748b; display: block; margin-top: 1px; }
+
+  /* MAIN */
+  .main {
+    padding: 26px 26px 26px 24px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .main-header {
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    border-radius: 10px;
+    padding: 16px 20px;
+    position: relative;
+    overflow: visible;
+  }
+  .main-header::after {
+    content: '</>';
+    position: absolute;
+    right: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px; font-weight: 700;
+    color: rgba(255,255,255,0.1);
+  }
+  .main-name { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+  .main-title { font-size: 11.5px; color: rgba(255,255,255,0.75); margin-top: 3px; }
+
+  .summary {
+    font-size: 11px; color: #475569; line-height: 1.75;
+    background: #fff; border: 1px solid #e2e8f0;
+    border-left: 4px solid #6366f1;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 13px;
+  }
+
+  .section-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  }
+  .section-icon {
+    width: 22px; height: 22px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; flex-shrink: 0;
+  }
+  .si-exp  { background: linear-gradient(135deg,#6366f1,#8b5cf6); color:#fff; }
+  .si-proj { background: linear-gradient(135deg,#ec4899,#f43f5e); color:#fff; }
+  .section-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #1e293b;
+  }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, #e2e8f0, transparent); }
+
+  .exp-item {
+    background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 8px; padding: 11px 13px;
+    margin-bottom: 9px; position: relative; overflow: visible;
+  }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-item::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .exp-item:nth-child(n)::before { background: linear-gradient(180deg,#6366f1,#8b5cf6); }
+  .exp-item:nth-child(2n)::before { background: linear-gradient(180deg,#ec4899,#f43f5e); }
+  .exp-item:nth-child(3)::before { background: linear-gradient(180deg,#1ea091,#06b6d4); }
+
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px; }
+  .exp-role { font-size: 12.5px; font-weight: 600; color: #1e293b; }
+  .exp-date {
+    font-size: 9px; font-family: 'JetBrains Mono', monospace;
+    color: #94a3b8; background: #f1f5f9;
+    padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  }
+  .exp-company { font-size: 10.5px; color: #6366f1; font-weight: 600; margin-bottom: 4px; }
+  .exp-desc { font-size: 10.5px; color: #64748b; line-height: 1.65; }
+
+  .project-item {
+    background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 8px; padding: 10px 12px;
+    margin-bottom: 9px; position: relative; overflow: visible;
+  }
+  .project-item:last-child { margin-bottom: 0; }
+  .project-item::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+  }
+  .project-item:nth-child(n)::after { background: linear-gradient(90deg,#f43f5e,#fb923c); }
+  .project-item:nth-child(2n)::after { background: linear-gradient(90deg,#06b6d4,#6366f1); }
+  .project-item:nth-child(3n)::after { background: linear-gradient(90deg,#8b5cf6,#ec4899); }
+
+  .proj-name { font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 3px; margin-top: 4px; }
+  .proj-desc { font-size: 10.5px; color: #64748b; line-height: 1.6; margin-bottom: 6px; }
+  .tech-wrap { display: flex; flex-wrap: wrap; gap: 3px; }
+  .tech-tag {
+    font-size: 9px; font-family: 'JetBrains Mono', monospace;
+    background: #f1f5f9; color: #475569;
+    border: 1px solid #e2e8f0;
+    padding: 2px 6px; border-radius: 4px; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar"></div>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <div class="avatar">FK</div>
+        <div class="sidebar-name">Faizal Khan</div>
+        <div class="sidebar-role">Full-Stack Developer</div>
+        <span class="exp-badge">3+ Years Experience</span>
+      </div>
+
+      <div>
+        <div class="s-label">Contact</div>
+        <div class="contact-item"><span class="c-icon c-email">✉</span>faizalamin0000@gmail.com</div>
+        <div class="contact-item"><span class="c-icon c-phone">☎</span>8999143269</div>
+        <div class="contact-item"><span class="c-icon c-loc">⌖</span>Gandhinagar, India</div>
+        <div class="contact-item"><span class="c-icon c-li">in</span>linkedin.com/in/faizal-khan-5b221b270</div>
+        <div class="contact-item"><span class="c-icon c-gh">⌥</span>github.com/Faizalamin786</div>
+      </div>
+
+      <!-- SKILLS — grouped by category -->
+      <div>
+  <div class="s-label">Skills</div>
+
+  <div class="skill-group sg-blue">
+    <div class="skill-group-label">Frontend</div>
+    <span class="skill-tag">HTML</span>
+    <span class="skill-tag">CSS</span>
+    <span class="skill-tag">Tailwind CSS</span>
+    <span class="skill-tag">Bootstrap</span>
+  </div>
+
+  <div class="skill-group sg-pink">
+    <div class="skill-group-label">Frameworks & Libraries</div>
+    <span class="skill-tag">React.js</span>
+    <span class="skill-tag">Next.js</span>
+    <span class="skill-tag">Redux Toolkit</span>
+    <span class="skill-tag">Three.js</span>
+  </div>
+
+  <div class="skill-group sg-teal">
+    <div class="skill-group-label">Backend</div>
+    <span class="skill-tag">Node.js</span>
+    <span class="skill-tag">Express.js</span>
+    <span class="skill-tag">REST APIs</span>
+    <span class="skill-tag">JWT Authentication</span>
+    <span class="skill-tag">Socket.io</span>
+    <span class="skill-tag">Microservices</span>
+  </div>
+
+  <div class="skill-group sg-amber">
+    <div class="skill-group-label">Databases</div>
+    <span class="skill-tag">MongoDB</span>
+    <span class="skill-tag">MySQL</span>
+    <span class="skill-tag">Mongoose</span>
+    <span class="skill-tag">SQL</span>
+  </div>
+
+  <div class="skill-group sg-green">
+    <div class="skill-group-label">Programming Languages</div>
+    <span class="skill-tag">JavaScript</span>
+    <span class="skill-tag">TypeScript</span>
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">C</span>
+    <span class="skill-tag">C++</span>
+  </div>
+
+  <div class="skill-group sg-blue">
+    <div class="skill-group-label">AI & Cloud</div>
+    <span class="skill-tag">Generative AI</span>
+    <span class="skill-tag">Gemini API</span>
+    <span class="skill-tag">AWS</span>
+    <span class="skill-tag">Vercel</span>
+    <span class="skill-tag">Render</span>
+  </div>
+
+  <div class="skill-group sg-pink">
+    <div class="skill-group-label">CS Fundamentals</div>
+    <span class="skill-tag">Data Structures & Algorithms</span>
+    <span class="skill-tag">System Design</span>
+    <span class="skill-tag">OOPs</span>
+    <span class="skill-tag">DBMS</span>
+    <span class="skill-tag">Operating Systems</span>
+    <span class="skill-tag">Computer Networks</span>
+    <span class="skill-tag">Problem Solving</span>
+  </div>
+</div>
+
+      <div style="position:relative;z-index:1;">
+        <div class="s-label">Languages</div>
+        <div class="lang-item">Hindi<span class="lang-level">Native / Bilingual</span></div>
+        <div class="lang-item">English<span class="lang-level">Native / Bilingual</span></div>
+      </div>
+
+      <div style="position:relative;z-index:1;">
+        <div class="s-label">Education</div>
+        <div style="font-size:11.5px;color:#f1f5f9;font-weight:600;">B.Tech</div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:3px;">NMIMS, Mumbai</div>
+        <div style="font-size:9.5px;color:#64748b;font-family:'JetBrains Mono',monospace;margin-top:3px;">2016 – 2020</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <div class="main-header">
+        <div class="main-name">Faizal Khan</div>
+        <div class="main-title">Full-Stack MERN Developer · React · Node.js · MongoDB</div>
+      </div>
+
+      <div class="summary">
+        Adept Full-Stack MERN Developer with 3+ years of experience building scalable web applications using MongoDB, Express.js, React, and Node.js. Currently at Red and white Multimedia delivering responsive UIs, complex APIs, and real-time features. Strong in DSA, SQL/NoSQL, and mentoring developers.
+      </div>
+
+      <div>
+        <div class="section-head">
+          <div class="section-icon si-exp">◈</div>
+          <div class="section-title">Work Experience</div>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-role">Full-Stack Developer</div>
+            <div class="exp-date">01/2026 – Present</div>
+          </div>
+          <div class="exp-company">Vedshil Technologies · Gandhinagar</div>
+          <div class="exp-desc">Specialise in building responsive dynamic UIs with React.js as a MERN Stack Developer. Develop reusable components, integrate REST APIs, and optimise application performance. Strong DSA foundation enables efficient state management and scalable architecture.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-role">Full-Stack Developer</div>
+            <div class="exp-date">09/2024 – 1/2026</div>
+          </div>
+          <div class="exp-company">Vedshil Technologies · Gandhinagar</div>
+          <div class="exp-desc">Specialise in building responsive dynamic UIs with React.js as a MERN Stack Developer. Develop reusable components, integrate REST APIs, and optimise application performance. Strong DSA foundation enables efficient state management and scalable architecture.</div>
+        </div>
+
+        <div  class="exp-item">
+          <div class="exp-top">
+            <div class="exp-role">Software Developer Associate</div>
+            <div class="exp-date">07/2023 – 09/2024</div>
+          </div>
+          <div class="exp-company">Mechlin Technology Pvt. Ltd. · Kota</div>
+          <div class="exp-desc">Collaborated with cross-functional teams on React.js, Angular, and Node.js solutions. Improved website performance by optimising front-end and back-end code for faster load times across full-stack web applications.</div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-role">Front-End Developer (Training)</div>
+            <div class="exp-date">01/2023 – 07/2023</div>
+          </div>
+          <div class="exp-company">Function Up · Jaipur</div>
+          <div class="exp-desc">Completed 6-month intensive front-end training. Built a strong foundation in HTML, CSS, JavaScript, and React — mastering responsive design patterns and user experience best practices.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <div class="section-icon si-proj">◆</div>
+          <div class="section-title">Personal Projects</div>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">AI-Resume Builder</div>
+          <div class="proj-desc">   Developed a full-stack AI-powered Resume Builder application that enables users to create, edit, and manage professional resumes. Integrated Gemini API to generate AI-driven professional summaries, skills, and experience descriptions. Implemented secure JWT authentication, profile management, resume customization, and PDF-ready resume generation. Built RESTful APIs using Node.js and Express.js with MongoDB for data storage and deployed the application using Vercel and Render.</div>
+         <div class="tech-wrap">
+    <span class="tech-tag">React.js</span> <span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span> <span class="tech-tag">MongoDB</span> <span class="tech-tag">Gemini API</span><span class="tech-tag">JWT</span><span class="tech-tag">REST API</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">Git</span><span class="tech-tag">GitHub</span><span class="tech-tag">Vercel</span><span class="tech-tag">Render</span>
+  </div>
+</div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">Real-Time Chat Application</div>
+          <div class="proj-desc">Secure real-time chat with instant messaging, media uploads, and online user presence. Integrated Socket.io for live updates and Cloudinary + Arcjet for storage and security.</div>
+          <div class="tech-wrap">
+            <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Socket.io</span><span class="tech-tag">MongoDB</span><span class="tech-tag">JWT</span><span class="tech-tag">Cloudinary</span><span class="tech-tag">Zustand</span><span class="tech-tag">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">KBC-Style Quiz App</div>
+          <div class="proj-desc">Interactive web quiz inspired by Kaun Banega Crorepati with increasing difficulty, game-show UI, and LocalStorage-based progress persistence for seamless session continuation.</div>
+          <div class="tech-wrap">
+            <span class="tech-tag">React.js</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">LocalStorage API</span><span class="tech-tag">Responsive Design</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
